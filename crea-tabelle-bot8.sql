@@ -18,6 +18,7 @@ BEGIN
     CREATE TABLE [bot8].[bot8_trades] (
         [Id]               nvarchar(36)    NOT NULL,
         [Symbol]           nvarchar(50)    NULL,
+        [NomeTitolo]       nvarchar(200)   NULL,
         [OpenTime]         datetime2       NOT NULL,
         [CloseTime]        datetime2       NULL,
         [EntryPrice]       decimal(38, 18) NOT NULL,
@@ -46,6 +47,7 @@ BEGIN
     CREATE TABLE [bot8].[bot8_signals] (
         [Id]                 bigint IDENTITY(1,1) NOT NULL,
         [Symbol]             nvarchar(50)    NOT NULL,
+        [NomeTitolo]       nvarchar(200)   NULL,
         [Strategy]           nvarchar(200)   NULL,   -- StrategyName, es. Swing Trading Short
         [Signal]             nvarchar(200)   NULL,   -- testo del segnale, es. SELL
         [IsLong]             bit             NOT NULL,
@@ -111,6 +113,7 @@ BEGIN
         [Id]               bigint IDENTITY(1,1) NOT NULL,
         [TradeId]          nvarchar(36)    NOT NULL, -- "ID": bot8.bot8_trades.Id dell'operazione chiusa
         [Symbol]           nvarchar(50)    NULL,     -- "Simbolo"
+        [NomeTitolo]       nvarchar(200)   NULL,
         [Strategy]         nvarchar(200)   NULL,     -- "Strategia"
         [IsLong]           bit             NOT NULL, -- "Direzione": 1 = LONG, 0 = SHORT
         [StopLoss]         decimal(38, 18) NULL,     -- "Stop Loss"

@@ -58,6 +58,10 @@ public class Trade
     [JsonProperty("Symbol")]
     public string Symbol { get; set; }
 
+    // Nome del titolo (CoinGecko, vedi NomeTitoloService); null se non disponibile
+    [JsonProperty("NomeTitolo")]
+    public string? NomeTitolo { get; set; }
+
     [JsonProperty("OpenTime")]
     public DateTime OpenTime { get; set; }
 
