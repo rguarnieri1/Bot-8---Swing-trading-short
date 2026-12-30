@@ -482,6 +482,7 @@ public class BotSchedulerService
         RejectionReason.ProfitBelowCommissions => "Risk Manager: profitto non copre commissioni",
         RejectionReason.RiskRewardTooLow => "Risk Manager: rapporto rischio/rendimento insufficiente",
         RejectionReason.StopLossError => "Stop non valido o troppo largo",
+        RejectionReason.Sideways => "Strategia: moneta laterale (entro il 3% dalla EMA5)",
         _ => "Scarto non classificato"
     };
 
