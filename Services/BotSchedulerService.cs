@@ -24,7 +24,7 @@ public class BotSchedulerService
     private DateTime? _lastScannedCandle;
     // Il controllo gira spesso rispetto alla chiusura delle candele: la finestra di freschezza (30 min) contiene più tick,
     // così un tick in ritardo/saltato non fa perdere il segnale. La scansione dei simboli avviene una sola volta per candela.
-    private static readonly TimeSpan CheckInterval = TimeSpan.FromMinutes(20);
+    private static readonly TimeSpan CheckInterval = TimeSpan.FromMinutes(10);
 
     // Regole di gestione validate dal backtest a 4 anni (tetto 20 + uscita a 30 giorni + stop a pareggio a 1,5R: +€118 vs +€80 del solo tetto 15)
     public const int MaxOpenPositions = 20;   // massimo di posizioni aperte contemporaneamente (0 = nessun limite)
@@ -117,7 +117,7 @@ public class BotSchedulerService
 
     private async Task CheckMarketAsync()
     {
-        // Il timer scatta ogni 30 minuti anche se il ciclo precedente non è finito: mai due cicli insieme,
+        // Il timer scatta ogni 10 minuti anche se il ciclo precedente non è finito: mai due cicli insieme,
         // altrimenti lo stesso segnale verrebbe registrato due volte.
         if (Interlocked.Exchange(ref _cycleRunning, 1) == 1)
         {
